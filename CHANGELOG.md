@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0
+
+- Migrate the local stdio server and interactive report to MCP TypeScript SDK 2.4.0 and MCP Apps SDK 2.0.4. Keep tool names, the existing Keychain launcher contract, and Goals-only write opt-in.
+- Verify compatibility with Solidtime 0.23.0, including native Goals and the PineCode expense/report extension.
+
 ## 1.4.0
 
 - Add native Goals listing, details, personal creation and partial editing with server-calculated current-period progress.

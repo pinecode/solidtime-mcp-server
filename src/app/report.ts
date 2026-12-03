@@ -1,5 +1,4 @@
-import { App, applyHostStyleVariables } from "@modelcontextprotocol/ext-apps";
-import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
+import { App, applyHostStyleVariables, type AppToolResult } from "@modelcontextprotocol/ext-apps";
 
 type Money = { amount: string; currency: string };
 type PaymentTotals = {
@@ -65,7 +64,7 @@ for (const option of element<HTMLSelectElement>("group").options)
 let query: Record<string, unknown> = {};
 let current: Report | undefined;
 let pending = false;
-function render(result: CallToolResult) {
+function render(result: AppToolResult) {
   if (result.isError)
     throw new Error("Report request failed. Verify extension availability and permissions.");
   const data = result.structuredContent as

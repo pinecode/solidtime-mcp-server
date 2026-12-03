@@ -1,4 +1,4 @@
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
 import { ApiClient } from "./api-client.js";
 import { API_PATHS } from "./constants.js";
 import { registerUserTools } from "./tools/users.js";
@@ -45,7 +45,7 @@ export async function createServer(config: ServerConfig) {
 
   const server = new McpServer({
     name: "solidtime",
-    version: "1.4.0",
+    version: "1.5.0",
   });
 
   registerUserTools(server, api, getMemberId);
