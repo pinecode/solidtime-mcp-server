@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createServer } from "../dist/server.js";
 import { ApiClient } from "../dist/api-client.js";
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import { Client } from "@modelcontextprotocol/client";
+import { InMemoryTransport } from "@modelcontextprotocol/server";
 import { formatCurrency } from "../dist/formatting.js";
 import { readFile } from "node:fs/promises";
 
@@ -71,6 +71,18 @@ test("payment reports retain exact API money and weighted FX without changing re
   assert.ok(resource.contents[0].text.includes('id="payment"'));
   assert.ok(resource.contents[0].text.includes('id="payment-rate"'));
   assert.ok(resource.contents[0].text.includes("Payment estimate"));
+});
+
+test("currency arrays use an object envelope required by MCP structuredContent", async t => {
+  const currencies = [{code:"USD",name:"US Dollar",symbol:"$"},{code:"RUB",name:"Russian Ruble",symbol:"₽"}];
+  const client = await setup(t, async url => {
+    assert.equal(url.pathname,"/api/v1/currencies");
+    return Response.json(currencies);
+  });
+  const result = await client.callTool({name:"solidtime_get_currencies",arguments:{}});
+  assert.notEqual(result.isError,true);
+  assert.deepEqual(result.structuredContent,{data:currencies});
+  assert.deepEqual(JSON.parse(result.content[0].text),result.structuredContent);
 });
 
 test("current personal rates use the scoped extension endpoint", async t => {

@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { ApiClient, SolidTimeApiError } from "../dist/api-client.js";
 import { createServer } from "../dist/server.js";
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import { Client } from "@modelcontextprotocol/client";
+import { InMemoryTransport } from "@modelcontextprotocol/server";
 
 const origin = "https://solidtime.example.com";
 const token = "FAKE-TEST-TOKEN";
@@ -87,13 +87,12 @@ test("MCP advertises only read tools by default and emits no user logs", async (
   await client.connect(clientTransport);
   try {
     const { tools } = await client.listTools();
-    assert.equal(tools.length, 19);
+    assert.equal(tools.length, 21);
     assert.ok(tools.every((tool) => tool.annotations.readOnlyHint === true));
-    const blocked = await client.callTool({
-      name: "solidtime_delete_project",
-      arguments: { id: org },
-    });
-    assert.equal(blocked.isError, true);
+    await assert.rejects(
+      client.callTool({ name: "solidtime_delete_project", arguments: { id: org } }),
+      /Tool solidtime_delete_project not found/
+    );
     assert.equal(calls.length, 2);
     assert.equal(log.mock.callCount(), 0);
   } finally {

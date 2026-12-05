@@ -1,4 +1,4 @@
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
 import { ApiClient } from "../api-client.js";
 import { API_PATHS } from "../constants.js";
 import type { User } from "../types.js";
